@@ -9,9 +9,9 @@ zparseopts -D -E - \
   -build=zbuild || exit 1
 
 if (( #zupdate_playlists ))
-then retroarch-update-playlists $@; exit $?
+then update-playlists $@; exit $?
 elif (( #zbuild ))
-then retroarch-build $@ $zarm64 $zX86
+then update-build $@ $zarm64 $zX86
 fi
 if ! (( ? )) && (( #zupdate_cores ))
 then update-cores
