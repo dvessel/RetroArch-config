@@ -10,21 +10,26 @@ zparseopts -D -E - \
 
 if (( #zupdate_playlists ))
 then update-playlists $@; exit $?
-elif (( #zbuild ))
-then update-build $@ $zarm64 $zX86
 fi
-if ! (( ? )) && (( #zupdate_cores ))
-then update-cores
-fi
-if (( #zbuild + #zupdate_cores ))
-then exit $?
+
+if (( #zbuild ))
+then
+  update-build $@ $zarm64 $zX86
+  rc=$?
+  if ! (( rc )) && (( #zupdate_cores ))
+  then update-cores; rc=$?
+  fi
+  exit $rc
+elif (( #zupdate_cores ))
+then
+  update-cores; exit $?
 fi
 
 if appdir=$( mdfind kMDItemCFBundleIdentifier = $(
   (( #zX86 )) &&
     print com.libretro.dist.RetroArchX86 ||
     print com.libretro.dist.RetroArch
-) | fzf --select-1 )
+) | fzf --select-1 ) && [[ -n $appdir ]]
 then
   $appdir/Contents/MacOS/RetroArch $@
 else
