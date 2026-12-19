@@ -9492,6 +9492,124 @@
 		<slot name="cslot1">
 		</slot>
 	</machine>
+	<machine name="bjtwin" sourcefile="nmk/nmk16.cpp">
+		<description>Bombjack Twin (set 1)</description>
+		<year>1993</year>
+		<manufacturer>NMK</manufacturer>
+		<rom name="93087-1.bin" size="131072" crc="93c84e2d" sha1="ad0755cabfef78e7e689856379d6f8c88a9b27c1" region="maincpu" offset="0"/>
+		<rom name="93087-2.bin" size="131072" crc="30ff678a" sha1="aa3ce4905e448e371e254545ef9ed7edb00b1cc3" region="maincpu" offset="1"/>
+		<rom name="93087-3.bin" size="65536" crc="aa13df7c" sha1="162d4f12364c68028e86fe97ee75c262daa4c699" region="fgtile" offset="0"/>
+		<rom name="nmk-215.bin" size="8192" crc="d355a06f" sha1="ebb7b1ff35a97599550f6f3524124246f2d718c5" region="protcpu" offset="0"/>
+		<rom name="93087-4.bin" size="1048576" crc="8a4f26d0" sha1="be057a2b6d28c623ac1f16cf02ddbe12ca430b4a" region="bgtile" offset="0"/>
+		<rom name="93087-5.bin" size="1048576" crc="bb06245d" sha1="c91e2284d95370b8ef2eb1b9d6305fdd6cde23a0" region="sprites" offset="0"/>
+		<rom name="93087-6.bin" size="1048576" crc="372d46dd" sha1="18f44e777241af50787730652fa018c51b65ea15" region="oki1" offset="0"/>
+		<rom name="93087-7.bin" size="1048576" crc="8da67808" sha1="f042574c097f5a8c2684fcc23f2c817c168254ef" region="oki2" offset="0"/>
+		<rom name="9.ic51" size="256" crc="435653a2" sha1="575b4a46ea65179de3042614da438d2f6d8b572e" region="nmk_irq:htiming" offset="0"/>
+		<rom name="8.ic37" size="256" crc="633ab1c9" sha1="acd99fcca41eaab7948ca84988352f1d7d519c61" region="nmk_irq:vtiming" offset="0"/>
+		<device_ref tag=":maincpu" name="m68000"/>
+		<device_ref tag=":nmk_irq" name="nmk_irq"/>
+		<device_ref tag=":screen" name="screen"/>
+		<device_ref tag=":spritegen" name="nmk16spr"/>
+		<device_ref tag=":gfxdecode" name="gfxdecode"/>
+		<device_ref tag=":palette" name="palette"/>
+		<device_ref tag=":mono" name="speaker"/>
+		<device_ref tag=":nmk112" name="nmk112"/>
+		<device_ref tag=":oki1" name="okim6295"/>
+		<device_ref tag=":oki2" name="okim6295"/>
+		<device_ref tag=":protcpu" name="tmp90840"/>
+		<device_ref tag=":nmk214_0" name="nmk214"/>
+		<device_ref tag=":nmk214_1" name="nmk214"/>
+		<chip type="cpu" tag="maincpu" name="Motorola MC68000" clock="10000000"/>
+		<chip type="cpu" tag="protcpu" name="Toshiba TMP90840" clock="4000000"/>
+		<chip type="audio" tag="mono" name="Speaker"/>
+		<chip type="audio" tag="oki1" name="OKI MSM6295 ADPCM" clock="4000000"/>
+		<chip type="audio" tag="oki2" name="OKI MSM6295 ADPCM" clock="4000000"/>
+		<display tag="screen" type="raster" rotate="270" width="384" height="224" refresh="56.205036" pixclock="8000000" htotal="512" hbend="28" hbstart="412" vtotal="278" vbend="16" vbstart="240" />
+		<sound channels="1"/>
+		<input players="2" coins="2">
+			<control type="joy" player="1" buttons="2" ways="8"/>
+			<control type="joy" player="2" buttons="2" ways="8"/>
+		</input>
+		<dipswitch name="Flip Screen" tag="DSW1" mask="1">
+			<diplocation name="SW1" number="8"/>
+			<dipvalue name="Off" value="1" default="yes"/>
+			<dipvalue name="On" value="0"/>
+		</dipswitch>
+		<dipswitch name="Starting level" tag="DSW1" mask="14">
+			<diplocation name="SW1" number="7"/>
+			<diplocation name="SW1" number="6"/>
+			<diplocation name="SW1" number="5"/>
+			<dipvalue name="Germany" value="8"/>
+			<dipvalue name="Thailand" value="4"/>
+			<dipvalue name="Nevada" value="12"/>
+			<dipvalue name="Japan" value="14" default="yes"/>
+			<dipvalue name="Korea" value="6"/>
+			<dipvalue name="England" value="10"/>
+			<dipvalue name="Hong Kong" value="2"/>
+			<dipvalue name="China" value="0"/>
+		</dipswitch>
+		<dipswitch name="Difficulty" tag="DSW1" mask="48">
+			<diplocation name="SW1" number="4"/>
+			<diplocation name="SW1" number="3"/>
+			<dipvalue name="Easy" value="32"/>
+			<dipvalue name="Normal" value="48" default="yes"/>
+			<dipvalue name="Hard" value="16"/>
+			<dipvalue name="Hardest" value="0"/>
+		</dipswitch>
+		<dipswitch name="Lives" tag="DSW1" mask="192">
+			<diplocation name="SW1" number="2"/>
+			<diplocation name="SW1" number="1"/>
+			<dipvalue name="1" value="0"/>
+			<dipvalue name="2" value="64"/>
+			<dipvalue name="3" value="192" default="yes"/>
+			<dipvalue name="4" value="128"/>
+		</dipswitch>
+		<dipswitch name="Unknown" tag="DSW2" mask="1">
+			<diplocation name="SW2" number="8"/>
+			<dipvalue name="Off" value="1" default="yes"/>
+			<dipvalue name="On" value="0"/>
+		</dipswitch>
+		<dipswitch name="Demo Sounds" tag="DSW2" mask="2">
+			<diplocation name="SW2" number="7"/>
+			<dipvalue name="Off" value="0"/>
+			<dipvalue name="On" value="2" default="yes"/>
+		</dipswitch>
+		<dipswitch name="Coin B" tag="DSW2" mask="28">
+			<diplocation name="SW2" number="6"/>
+			<diplocation name="SW2" number="5"/>
+			<diplocation name="SW2" number="4"/>
+			<dipvalue name="4 Coins/1 Credit" value="16"/>
+			<dipvalue name="3 Coins/1 Credit" value="8"/>
+			<dipvalue name="2 Coins/1 Credit" value="24"/>
+			<dipvalue name="1 Coin/1 Credit" value="28" default="yes"/>
+			<dipvalue name="1 Coin/2 Credits" value="12"/>
+			<dipvalue name="1 Coin/3 Credits" value="20"/>
+			<dipvalue name="1 Coin/4 Credits" value="4"/>
+			<dipvalue name="Free Play" value="0"/>
+		</dipswitch>
+		<dipswitch name="Coin A" tag="DSW2" mask="224">
+			<diplocation name="SW2" number="3"/>
+			<diplocation name="SW2" number="2"/>
+			<diplocation name="SW2" number="1"/>
+			<dipvalue name="4 Coins/1 Credit" value="128"/>
+			<dipvalue name="3 Coins/1 Credit" value="64"/>
+			<dipvalue name="2 Coins/1 Credit" value="192"/>
+			<dipvalue name="1 Coin/1 Credit" value="224" default="yes"/>
+			<dipvalue name="1 Coin/2 Credits" value="96"/>
+			<dipvalue name="1 Coin/3 Credits" value="160"/>
+			<dipvalue name="1 Coin/4 Credits" value="32"/>
+			<dipvalue name="Free Play" value="0"/>
+		</dipswitch>
+		<port tag=":DSW1">
+		</port>
+		<port tag=":DSW2">
+		</port>
+		<port tag=":IN0">
+		</port>
+		<port tag=":IN1">
+		</port>
+		<driver status="good" emulation="good" savestate="unsupported"/>
+	</machine>
 	<machine name="blazstar" sourcefile="snk/neogeo.cpp" romof="neogeo">
 		<description>Blazing Star</description>
 		<year>1998</year>
@@ -9881,6 +9999,216 @@
 		<port tag=":IN1">
 		</port>
 		<port tag=":jsa:JSAI">
+		</port>
+		<driver status="good" emulation="good" savestate="supported"/>
+	</machine>
+	<machine name="bombjack" sourcefile="tecmo/bombjack.cpp">
+		<description>Bomb Jack</description>
+		<year>1984</year>
+		<manufacturer>Tehkan</manufacturer>
+		<rom name="09_j01b.bin" size="8192" crc="c668dc30" sha1="51dd6a2688b42e9f28f0882bd76f75be7ec3222a" region="maincpu" offset="0"/>
+		<rom name="10_l01b.bin" size="8192" crc="52a1e5fb" sha1="e1cdc4b4efbc6c7a1e4fa65019486617f2acba1b" region="maincpu" offset="2000"/>
+		<rom name="11_m01b.bin" size="8192" crc="b68a062a" sha1="43bae56494ac0202aaa8f1ed5c1ed1bff775b2b8" region="maincpu" offset="4000"/>
+		<rom name="12_n01b.bin" size="8192" crc="1d3ecee5" sha1="8b3c49e21ea4952cae7042890d1be2115f7d6fda" region="maincpu" offset="6000"/>
+		<rom name="13.1r" size="8192" crc="70e0244d" sha1="67654155e42821ea78a655f869fb81c8d6387f63" region="maincpu" offset="c000"/>
+		<rom name="01_h03t.3h" size="8192" crc="8407917d" sha1="318face9f7a7ab6c7eeac773995040425e780aaf" region="audiocpu" offset="0"/>
+		<rom name="03_e08t.bin" size="4096" crc="9f0470d5" sha1="94ef52ef47b4399a03528fe3efeac9c1d6983446" region="fgtiles" offset="0"/>
+		<rom name="04_h08t.bin" size="4096" crc="81ec12e6" sha1="e29ba193f21aa898499187603b25d2e226a07c7b" region="fgtiles" offset="1000"/>
+		<rom name="05_k08t.bin" size="4096" crc="e87ec8b1" sha1="a66808ef2d62fca2854396898b86bac9be5f17a3" region="fgtiles" offset="2000"/>
+		<rom name="06_l08t.bin" size="8192" crc="51eebd89" sha1="515128a3971fcb97b60c5b6bdd2b03026aec1921" region="bgtiles" offset="0"/>
+		<rom name="07_n08t.bin" size="8192" crc="9dd98e9d" sha1="6db6006a6e20ff7c243d88293ca53681c4703ea5" region="bgtiles" offset="2000"/>
+		<rom name="08_r08t.bin" size="8192" crc="3155ee7d" sha1="e7897dca4c145f10b7d975b8ef0e4d8aa9354c25" region="bgtiles" offset="4000"/>
+		<rom name="16_m07b.bin" size="8192" crc="94694097" sha1="de71bcd67f97d05527f2504fc8430be333fb9ec2" region="sprites" offset="0"/>
+		<rom name="15_l07b.bin" size="8192" crc="013f58f2" sha1="20c64593ab9fcb04cefbce0cd5d17ce3ff26441b" region="sprites" offset="2000"/>
+		<rom name="14_j07b.bin" size="8192" crc="101c858d" sha1="ed1746c15cdb04fae888601d940183d5c7702282" region="sprites" offset="4000"/>
+		<rom name="02_p04t.bin" size="4096" crc="398d4a02" sha1="ac18a8219f99ba9178b96c9564de3978e39c59fd" region="bgmaps" offset="0"/>
+		<device_ref tag=":maincpu" name="z80"/>
+		<device_ref tag=":watchdog" name="watchdog"/>
+		<device_ref tag=":screen" name="screen"/>
+		<device_ref tag=":gfxdecode" name="gfxdecode"/>
+		<device_ref tag=":palette" name="palette"/>
+		<device_ref tag=":audiocpu" name="z80"/>
+		<device_ref tag=":soundlatch" name="generic_latch_8"/>
+		<device_ref tag=":speaker" name="speaker"/>
+		<device_ref tag=":psg1" name="ay8910"/>
+		<device_ref tag=":psg2" name="ay8910"/>
+		<device_ref tag=":psg3" name="ay8910"/>
+		<chip type="cpu" tag="maincpu" name="Zilog Z80" clock="4000000"/>
+		<chip type="cpu" tag="audiocpu" name="Zilog Z80" clock="3000000"/>
+		<chip type="audio" tag="speaker" name="Speaker"/>
+		<chip type="audio" tag="psg1" name="AY-3-8910A PSG" clock="1500000"/>
+		<chip type="audio" tag="psg2" name="AY-3-8910A PSG" clock="1500000"/>
+		<chip type="audio" tag="psg3" name="AY-3-8910A PSG" clock="1500000"/>
+		<display tag="screen" type="raster" rotate="90" width="256" height="224" refresh="59.185606" pixclock="6000000" htotal="384" hbend="0" hbstart="256" vtotal="264" vbend="16" vbstart="240" />
+		<sound channels="1"/>
+		<input players="2" coins="2">
+			<control type="joy" player="1" buttons="1" ways="8"/>
+			<control type="joy" player="2" buttons="1" ways="8"/>
+		</input>
+		<dipswitch name="Coin A" tag="SW1" mask="3">
+			<diplocation name="SW1" number="1" inverted="yes"/>
+			<diplocation name="SW1" number="2" inverted="yes"/>
+			<dipvalue name="1 Coin/1 Credit" value="0" default="yes"/>
+			<dipvalue name="1 Coin/2 Credits" value="1"/>
+			<dipvalue name="1 Coin/3 Credits" value="2"/>
+			<dipvalue name="1 Coin/6 Credits" value="3"/>
+		</dipswitch>
+		<dipswitch name="Coin B" tag="SW1" mask="12">
+			<diplocation name="SW1" number="3" inverted="yes"/>
+			<diplocation name="SW1" number="4" inverted="yes"/>
+			<dipvalue name="2 Coins/1 Credit" value="4"/>
+			<dipvalue name="1 Coin/1 Credit" value="0" default="yes"/>
+			<dipvalue name="1 Coin/2 Credits" value="8"/>
+			<dipvalue name="1 Coin/3 Credits" value="12"/>
+		</dipswitch>
+		<dipswitch name="Lives" tag="SW1" mask="48">
+			<diplocation name="SW1" number="5" inverted="yes"/>
+			<diplocation name="SW1" number="6" inverted="yes"/>
+			<dipvalue name="2" value="48"/>
+			<dipvalue name="3" value="0" default="yes"/>
+			<dipvalue name="4" value="16"/>
+			<dipvalue name="5" value="32"/>
+		</dipswitch>
+		<dipswitch name="Cabinet" tag="SW1" mask="64">
+			<diplocation name="SW1" number="7" inverted="yes"/>
+			<dipvalue name="Upright" value="64" default="yes"/>
+			<dipvalue name="Cocktail" value="0"/>
+		</dipswitch>
+		<dipswitch name="Demo Sounds" tag="SW1" mask="128">
+			<diplocation name="SW1" number="8" inverted="yes"/>
+			<dipvalue name="Off" value="0"/>
+			<dipvalue name="On" value="128" default="yes"/>
+		</dipswitch>
+		<dipswitch name="Bonus Life (Unused)" tag="SW2" mask="7">
+			<diplocation name="SW2" number="1" inverted="yes"/>
+			<diplocation name="SW2" number="2" inverted="yes"/>
+			<diplocation name="SW2" number="3" inverted="yes"/>
+			<dipvalue name="Every 30k" value="2"/>
+			<dipvalue name="Every 100k" value="1"/>
+			<dipvalue name="50k, 100k and 300k" value="7"/>
+			<dipvalue name="50k and 100k" value="5"/>
+			<dipvalue name="50k only" value="3"/>
+			<dipvalue name="100k and 300k" value="6"/>
+			<dipvalue name="100k only" value="4"/>
+			<dipvalue name="None" value="0" default="yes"/>
+		</dipswitch>
+		<dipswitch name="Bird Speed" tag="SW2" mask="24">
+			<diplocation name="SW2" number="4" inverted="yes"/>
+			<diplocation name="SW2" number="5" inverted="yes"/>
+			<dipvalue name="Easy" value="0"/>
+			<dipvalue name="Medium" value="8"/>
+			<dipvalue name="Hard" value="16" default="yes"/>
+			<dipvalue name="Hardest" value="24"/>
+		</dipswitch>
+		<dipswitch name="Enemies Number &amp; Speed" tag="SW2" mask="96">
+			<diplocation name="SW2" number="6" inverted="yes"/>
+			<diplocation name="SW2" number="7" inverted="yes"/>
+			<dipvalue name="Easy" value="32"/>
+			<dipvalue name="Medium" value="0"/>
+			<dipvalue name="Hard" value="64" default="yes"/>
+			<dipvalue name="Hardest" value="96"/>
+		</dipswitch>
+		<dipswitch name="Special Coin" tag="SW2" mask="128">
+			<diplocation name="SW2" number="8" inverted="yes"/>
+			<dipvalue name="Easy" value="0" default="yes"/>
+			<dipvalue name="Hard" value="128"/>
+		</dipswitch>
+		<port tag=":P1">
+		</port>
+		<port tag=":P2">
+		</port>
+		<port tag=":SW1">
+		</port>
+		<port tag=":SW2">
+		</port>
+		<port tag=":SYSTEM">
+		</port>
+		<driver status="good" emulation="good" savestate="supported"/>
+	</machine>
+	<machine name="bonkadv" sourcefile="kaneko/kaneko16.cpp">
+		<description>B.C. Kid (Europe) / Bonk's Adventure: Arcade Version (US, China, Korea) / Kyukyoku!! PC Genjin: Special Arcade Version (Japan)</description>
+		<year>1994</year>
+		<manufacturer>Kaneko (Hudson Soft / Red license)</manufacturer>
+		<rom name="prg.8" size="524288" crc="af2e60f8" sha1="406f79e155d1244b84f8c89c25b37188e1b4f4a6" region="maincpu" offset="0"/>
+		<rom name="prg.7" size="524288" crc="a1cc6a78" sha1="a9cea21a6a0dfd3b0952664681c057190aa27f8c" region="maincpu" offset="1"/>
+		<rom name="mcu.124" size="131072" crc="9d4e2724" sha1="9dd43703265e39f876877020a0ac3875de6faa8d" region="mcudata" offset="0"/>
+		<rom name="pc100101.37" size="2097152" crc="c96e7c10" sha1="607cc7745abc3ff820047e8a00060ece61646623" region="kan_spr" offset="0"/>
+		<rom name="pc200102.40" size="1048576" crc="c2b7a26a" sha1="1c8783442e0ccf30c5640866c5493f1dc1dd48f8" region="kan_spr" offset="200000"/>
+		<rom name="pc300103.38" size="1048576" crc="51ee162c" sha1="b33afc7d1e9f55f191e08472e8c51ca931b0389d" region="kan_spr" offset="300000"/>
+		<rom name="pc600106.42" size="524288" crc="25877026" sha1="96814d97e9f9284f98c35edfe5e76677ac50dd97" region="kan_spr" offset="400000"/>
+		<rom name="pc700107.43" size="524288" crc="bfe21c44" sha1="9900a6fe4182b720a90d64d368bd0fd08bf936a8" region="kan_spr" offset="400001"/>
+		<rom name="pc400104.51" size="1048576" crc="3b176f84" sha1="0ad6fd5f03d275165490881173bafcb0a94762eb" region="view2_0" offset="0"/>
+		<rom name="pc500105.55" size="1048576" crc="bebb3edc" sha1="e0fed4307316deaeb811ec29f5022adeaf577a95" region="view2_1" offset="0"/>
+		<rom name="pc604109.101" size="1048576" crc="76025530" sha1="e0c8192d783057798eea084aa3e87938f6e01cb7" region="oki1" offset="0"/>
+		<rom name="pc601106.99" size="1048576" crc="a893651c" sha1="d221ce89f19a76be497724f6c16fab82c8a52661" region="oki2" offset="0"/>
+		<rom name="pc602107.100" size="1048576" crc="0fbb23aa" sha1="69b620375c65246317d7105fbc414f3c36e02b2c" region="oki2" offset="100000"/>
+		<rom name="pc603108.102" size="1048576" crc="58458985" sha1="9a846d604ba901eb2a59d2b6cd9c42e3b43adb6a" region="oki2" offset="200000"/>
+		<device_ref tag=":maincpu" name="m68000"/>
+		<device_ref tag=":scantimer" name="timer"/>
+		<device_ref tag=":eeprom" name="93c46_16"/>
+		<device_ref tag=":watchdog" name="watchdog"/>
+		<device_ref tag=":spriteram" name="buffered_spriteram16"/>
+		<device_ref tag=":screen" name="screen"/>
+		<device_ref tag=":palette" name="palette"/>
+		<device_ref tag=":view2_0" name="kaneko_view2"/>
+		<device_ref tag=":view2_1" name="kaneko_view2"/>
+		<device_ref tag=":kan_spr" name="kaneko_kc002"/>
+		<device_ref tag=":toybox" name="kaneko_toybox"/>
+		<device_ref tag=":kan_hit" name="kaneko_hit"/>
+		<device_ref tag=":mono" name="speaker"/>
+		<device_ref tag=":oki1" name="okim6295"/>
+		<device_ref tag=":oki2" name="okim6295"/>
+		<chip type="cpu" tag="maincpu" name="Motorola MC68000" clock="16000000"/>
+		<chip type="audio" tag="mono" name="Speaker"/>
+		<chip type="audio" tag="oki1" name="OKI MSM6295 ADPCM" clock="2000000"/>
+		<chip type="audio" tag="oki2" name="OKI MSM6295 ADPCM" clock="2000000"/>
+		<display tag="screen" type="raster" rotate="0" width="320" height="240" refresh="60.000000" />
+		<sound channels="1"/>
+		<input players="2" coins="2" service="yes" tilt="yes">
+			<control type="joy" player="1" buttons="4" ways="8"/>
+			<control type="joy" player="2" buttons="4" ways="8"/>
+		</input>
+		<dipswitch name="Flip Screen" tag="DSW1" mask="256">
+			<dipvalue name="Off" value="256" default="yes"/>
+			<dipvalue name="On" value="0"/>
+		</dipswitch>
+		<dipswitch name="Free Play" tag="DSW1" mask="512">
+			<dipvalue name="Off" value="512" default="yes"/>
+			<dipvalue name="On" value="0"/>
+		</dipswitch>
+		<dipswitch name="Demo Sounds" tag="DSW1" mask="1024">
+			<dipvalue name="Off" value="0"/>
+			<dipvalue name="On" value="1024" default="yes"/>
+		</dipswitch>
+		<dipswitch name="Ticket dispenser" tag="DSW1" mask="2048">
+			<dipvalue name="Off" value="2048" default="yes"/>
+			<dipvalue name="On" value="0"/>
+		</dipswitch>
+		<dipswitch name="Title Level Display" tag="DSW1" mask="4096">
+			<dipvalue name="Off" value="4096"/>
+			<dipvalue name="On" value="0" default="yes"/>
+		</dipswitch>
+		<dipswitch name="Reserved" tag="DSW1" mask="8192">
+			<dipvalue name="Off" value="8192" default="yes"/>
+			<dipvalue name="On" value="0"/>
+		</dipswitch>
+		<dipswitch name="Reserved" tag="DSW1" mask="16384">
+			<dipvalue name="Off" value="16384" default="yes"/>
+			<dipvalue name="On" value="0"/>
+		</dipswitch>
+		<dipswitch name="Service Mode" tag="DSW1" mask="32768">
+			<dipvalue name="Off" value="32768" default="yes"/>
+			<dipvalue name="On" value="0"/>
+		</dipswitch>
+		<port tag=":DSW1">
+		</port>
+		<port tag=":P1">
+		</port>
+		<port tag=":P2">
+		</port>
+		<port tag=":SYSTEM">
+		</port>
+		<port tag=":UNK">
 		</port>
 		<driver status="good" emulation="good" savestate="supported"/>
 	</machine>
@@ -10806,6 +11134,83 @@
 		<port tag=":UNK">
 		</port>
 		<driver status="good" emulation="good" savestate="supported"/>
+	</machine>
+	<machine name="bubblem" sourcefile="taito/taito_f3.cpp">
+		<description>Bubble Memories: The Story Of Bubble Bobble III (Ver 2.4O 1996/02/15)</description>
+		<year>1995</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="e21-21.20" size="524288" crc="cac4169c" sha1="e1e5b9bbaecfd29ee764c8b29df8ffd08ef01866" region="maincpu" offset="0"/>
+		<rom name="e21-20.19" size="524288" crc="7727c673" sha1="cda3dbcf8da06e81b899008462bcd6b2ea43db81" region="maincpu" offset="1"/>
+		<rom name="e21-19.18" size="524288" crc="be0b907d" sha1="8bb6a149a4b0ccdb32396f7e750218a0bdc31965" region="maincpu" offset="2"/>
+		<rom name="e21-18.17" size="524288" crc="d14e313a" sha1="3913d396a6a72f539163c216809e54a06ecd3b96" region="maincpu" offset="3"/>
+		<rom name="e21-02.rom" size="2097152" crc="b7cb9232" sha1="ba71cb98d49eadebb26d9f53bbaec1dc211077f5" region="sprites" offset="0"/>
+		<rom name="e21-01.rom" size="2097152" crc="a11f2f99" sha1="293c5996600cad05bf98f936f5f820d93d546099" region="sprites" offset="1"/>
+		<rom name="e21-07.rom" size="1048576" crc="7789bf7c" sha1="bc8ef1696adac99a1fabae9b79afcd3461cf323b" region="tilemap" offset="0"/>
+		<rom name="e21-06.rom" size="1048576" crc="997fc0d7" sha1="58a546f739072fedebfe7c972fe85f72107726b2" region="tilemap" offset="2"/>
+		<rom name="e21-05.rom" size="1048576" crc="07eab58f" sha1="ae2d7b839b39d88d11652df74804a39230674467" region="tilemap_hi" offset="0"/>
+		<rom name="e21-12.32" size="262144" crc="34093de1" sha1="d69d6b5f10b8fe86f727d739ed5aecceb15e01f7" region="taito_en:audiocpu" offset="100000"/>
+		<rom name="e21-13.33" size="262144" crc="9e9ec437" sha1="b0265b688846c642d240b2f3677d2330d31eaa87" region="taito_en:audiocpu" offset="100001"/>
+		<rom name="e21-03.rom" size="2097152" crc="54c5f83d" sha1="10a993199c8d5a1361bd29a4b92c404451c6da01" region="taito_en:ensoniq" offset="0"/>
+		<rom name="e21-04.rom" size="2097152" crc="e5af2a2d" sha1="62a49504decc7160b710260218920d2d6d2af8f0" region="taito_en:ensoniq" offset="400000"/>
+		<rom name="bubblem.nv" size="128" crc="9a59326e" sha1="071dbfbfd77f7020476ddb54c93f5fafa7a08159" region="eeprom" offset="0"/>
+		<device_ref tag=":maincpu" name="m68ec020"/>
+		<device_ref tag=":eeprom" name="93c46_16"/>
+		<device_ref tag=":watchdog" name="watchdog"/>
+		<device_ref tag=":screen" name="screen"/>
+		<device_ref tag=":gfxdecode" name="gfxdecode"/>
+		<device_ref tag=":palette" name="palette"/>
+		<device_ref tag=":speaker" name="speaker"/>
+		<device_ref tag=":taito_en" name="taito_en"/>
+		<device_ref tag=":taito_en:audiocpu" name="m68000"/>
+		<device_ref tag=":taito_en:esp" name="es5510"/>
+		<device_ref tag=":taito_en:duart68681" name="mc68681"/>
+		<device_ref tag=":taito_en:duart68681:cha" name="duart_channel"/>
+		<device_ref tag=":taito_en:duart68681:chb" name="duart_channel"/>
+		<device_ref tag=":taito_en:mb87078" name="mb87078"/>
+		<device_ref tag=":taito_en:dpram" name="mb8421"/>
+		<device_ref tag=":taito_en:pump" name="esq_5505_5510_pump"/>
+		<device_ref tag=":taito_en:ensoniq" name="es5505"/>
+		<chip type="cpu" tag="maincpu" name="Motorola MC68EC020" clock="16000000"/>
+		<chip type="cpu" tag="taito_en:audiocpu" name="Motorola MC68000" clock="15238090"/>
+		<chip type="cpu" tag="taito_en:esp" name="Ensoniq ES5510" clock="10000000"/>
+		<chip type="audio" tag="speaker" name="Speaker"/>
+		<chip type="audio" tag="taito_en" name="Taito Ensoniq Sound System"/>
+		<chip type="audio" tag="taito_en:pump" name="Ensoniq 5505/5506 to 5510 interface" clock="29761"/>
+		<chip type="audio" tag="taito_en:ensoniq" name="Ensoniq ES5505" clock="15238090"/>
+		<display tag="screen" type="raster" rotate="0" width="320" height="224" refresh="58.943844" pixclock="6671500" htotal="432" hbend="46" hbstart="366" vtotal="262" vbend="31" vbstart="255" />
+		<sound channels="1"/>
+		<input players="4" coins="4" service="yes" tilt="yes">
+			<control type="joy" player="1" buttons="4" ways="8"/>
+			<control type="dial" player="1" minimum="0" maximum="4095" sensitivity="25" keydelta="25"/>
+			<control type="joy" player="2" buttons="4" ways="8"/>
+			<control type="dial" player="2" minimum="0" maximum="4095" sensitivity="25" keydelta="25"/>
+			<control type="joy" player="3" buttons="4" ways="8"/>
+			<control type="joy" player="4" buttons="4" ways="8"/>
+		</input>
+		<port tag=":DIAL.0">
+			<analog mask="4095"/>
+		</port>
+		<port tag=":DIAL.1">
+			<analog mask="4095"/>
+		</port>
+		<port tag=":EEPROMIN">
+		</port>
+		<port tag=":EEPROMOUT">
+		</port>
+		<port tag=":IN.0">
+		</port>
+		<port tag=":IN.1">
+		</port>
+		<port tag=":IN.2">
+		</port>
+		<port tag=":IN.3">
+		</port>
+		<port tag=":IN.4">
+		</port>
+		<port tag=":IN.5">
+		</port>
+		<driver status="imperfect" emulation="good" savestate="unsupported"/>
+		<feature type="sound" overall="imperfect"/>
 	</machine>
 	<machine name="bublbob2" sourcefile="taito/taito_f3.cpp">
 		<description>Bubble Bobble II (Ver 2.6O 1994/12/16)</description>
@@ -29490,6 +29895,120 @@
 		<port tag=":IN2">
 		</port>
 		<port tag=":IN3">
+		</port>
+		<driver status="good" emulation="good" savestate="supported"/>
+	</machine>
+	<machine name="fstarfrc" sourcefile="tecmo/tecmo16.cpp">
+		<description>Final Star Force (US)</description>
+		<year>1992</year>
+		<manufacturer>Tecmo</manufacturer>
+		<rom name="fstarf01.rom" size="262144" crc="94c71de6" sha1="7637aee89034d60ef74d0015db6fcbcc8689b88b" region="maincpu" offset="0"/>
+		<rom name="fstarf02.rom" size="262144" crc="b1a07761" sha1="efd580e06a134a8b6ed6e836eec3203c41ed03c5" region="maincpu" offset="1"/>
+		<rom name="fstarf07.rom" size="65536" crc="e0ad5de1" sha1="677237341e837061b6cc02200c0752964caed907" region="audiocpu" offset="0"/>
+		<rom name="fstarf03.rom" size="131072" crc="54375335" sha1="d1af56a7c7fff877066dad3144d0b5147da28c6a" region="fgtiles" offset="0"/>
+		<rom name="fstarf05.rom" size="524288" crc="77a281e7" sha1="a87a90c2c856d45785cb56185b1a7dff3404b5cb" region="bgtiles" offset="0"/>
+		<rom name="fstarf04.rom" size="524288" crc="398a920d" sha1="eecc167803f48517348d68ce70f15e87eac204bb" region="bgtiles" offset="1"/>
+		<rom name="fstarf09.rom" size="524288" crc="d51341d2" sha1="e46c319158046d407d4387cb2d8f0b6cfd7be576" region="sprites" offset="0"/>
+		<rom name="fstarf06.rom" size="524288" crc="07e40e87" sha1="22867e52a8267ae8ae0ff0dba6bb846cb3e1b63d" region="sprites" offset="1"/>
+		<rom name="fstarf08.rom" size="131072" crc="f0ad5693" sha1="a0202801bb9f9c86175ca7989fbc9efa47183188" region="oki" offset="0"/>
+		<device_ref tag=":maincpu" name="m68000"/>
+		<device_ref tag=":audiocpu" name="z80"/>
+		<device_ref tag=":spriteram" name="buffered_spriteram16"/>
+		<device_ref tag=":screen" name="screen"/>
+		<device_ref tag=":gfxdecode" name="gfxdecode"/>
+		<device_ref tag=":palette" name="palette"/>
+		<device_ref tag=":spritegen" name="tecmo_spr"/>
+		<device_ref tag=":mixer" name="tecmo_mix"/>
+		<device_ref tag=":speaker" name="speaker"/>
+		<device_ref tag=":soundlatch" name="generic_latch_8"/>
+		<device_ref tag=":ymsnd" name="ym2151"/>
+		<device_ref tag=":oki" name="okim6295"/>
+		<chip type="cpu" tag="maincpu" name="Motorola MC68000" clock="12000000"/>
+		<chip type="cpu" tag="audiocpu" name="Zilog Z80" clock="4000000"/>
+		<chip type="audio" tag="speaker" name="Speaker"/>
+		<chip type="audio" tag="ymsnd" name="YM2151 OPM" clock="4000000"/>
+		<chip type="audio" tag="oki" name="OKI MSM6295 ADPCM" clock="1000000"/>
+		<display tag="screen" type="raster" rotate="90" width="256" height="224" refresh="59.170000" />
+		<sound channels="1"/>
+		<input players="2" coins="2">
+			<control type="joy" player="1" buttons="2" ways="8"/>
+			<control type="joy" player="2" buttons="2" ways="8"/>
+		</input>
+		<dipswitch name="Coin A" tag="DSW1" mask="3">
+			<diplocation name="SW1" number="1"/>
+			<diplocation name="SW1" number="2"/>
+			<dipvalue name="1 Coin/1 Credit" value="3" default="yes"/>
+			<dipvalue name="1 Coin/2 Credits" value="2"/>
+			<dipvalue name="1 Coin/3 Credits" value="1"/>
+			<dipvalue name="1 Coin/4 Credits" value="0"/>
+		</dipswitch>
+		<dipswitch name="Coin B" tag="DSW1" mask="12">
+			<diplocation name="SW1" number="3"/>
+			<diplocation name="SW1" number="4"/>
+			<dipvalue name="4 Coins/1 Credit" value="0"/>
+			<dipvalue name="3 Coins/1 Credit" value="4"/>
+			<dipvalue name="2 Coins/1 Credit" value="8"/>
+			<dipvalue name="1 Coin/1 Credit" value="12" default="yes"/>
+		</dipswitch>
+		<dipswitch name="Flip Screen" tag="DSW1" mask="16">
+			<diplocation name="SW1" number="5"/>
+			<dipvalue name="Off" value="16" default="yes"/>
+			<dipvalue name="On" value="0"/>
+		</dipswitch>
+		<dipswitch name="Demo Sounds" tag="DSW1" mask="32">
+			<diplocation name="SW1" number="6"/>
+			<dipvalue name="Off" value="0"/>
+			<dipvalue name="On" value="32" default="yes"/>
+		</dipswitch>
+		<dipswitch name="Allow Continue" tag="DSW1" mask="64">
+			<diplocation name="SW1" number="7"/>
+			<dipvalue name="No" value="0"/>
+			<dipvalue name="Yes" value="64" default="yes"/>
+		</dipswitch>
+		<dipswitch name="Free Play" tag="DSW1" mask="128">
+			<diplocation name="SW1" number="8"/>
+			<dipvalue name="Off" value="128" default="yes"/>
+			<dipvalue name="On" value="0"/>
+		</dipswitch>
+		<dipswitch name="Lives" tag="DSW2" mask="3">
+			<diplocation name="SW2" number="1"/>
+			<diplocation name="SW2" number="2"/>
+			<dipvalue name="2" value="0"/>
+			<dipvalue name="3" value="3" default="yes"/>
+			<dipvalue name="4" value="2"/>
+			<dipvalue name="5" value="1"/>
+		</dipswitch>
+		<dipswitch name="Difficulty" tag="DSW2" mask="12">
+			<diplocation name="SW2" number="3"/>
+			<diplocation name="SW2" number="4"/>
+			<dipvalue name="Easy" value="8"/>
+			<dipvalue name="Medium" value="12" default="yes"/>
+			<dipvalue name="Hard" value="4"/>
+			<dipvalue name="Hardest" value="0"/>
+		</dipswitch>
+		<dipswitch name="Level Up Speed" tag="DSW2" mask="48">
+			<diplocation name="SW2" number="5"/>
+			<diplocation name="SW2" number="6"/>
+			<dipvalue name="Fast" value="48" default="yes"/>
+			<dipvalue name="Fastest" value="32"/>
+			<dipvalue name="Slow" value="16"/>
+			<dipvalue name="Slowest" value="0"/>
+		</dipswitch>
+		<dipswitch name="Bonus Life" tag="DSW2" mask="192">
+			<diplocation name="SW2" number="7"/>
+			<diplocation name="SW2" number="8"/>
+			<dipvalue name="200000,1000000" value="192" default="yes"/>
+			<dipvalue name="220000,1200000" value="128"/>
+			<dipvalue name="240000,1400000" value="64"/>
+			<dipvalue name="every 500000,once at highest score" value="0"/>
+		</dipswitch>
+		<port tag=":DSW1">
+		</port>
+		<port tag=":DSW2">
+		</port>
+		<port tag=":EXTRA">
+		</port>
+		<port tag=":P1_P2">
 		</port>
 		<driver status="good" emulation="good" savestate="supported"/>
 	</machine>
@@ -104892,11 +105411,20 @@
 	<machine name="kaneko_hit" sourcefile="kaneko/kaneko_hit.cpp" isdevice="yes" runnable="no">
 		<description>Kaneko CALC Hitbox</description>
 	</machine>
+	<machine name="kaneko_kc002" sourcefile="kaneko/kaneko_spr.cpp" isdevice="yes" runnable="no">
+		<description>Kaneko KC002 Sprites</description>
+	</machine>
 	<machine name="kaneko_pandora" sourcefile="kaneko/kan_pand.cpp" isdevice="yes" runnable="no">
 		<description>Kaneko PANDORA Sprite Generator</description>
 	</machine>
 	<machine name="kaneko_rlespr" sourcefile="kaneko/kaneko_rlespr.cpp" isdevice="yes" runnable="no">
 		<description>Kaneko RLE Compressed Sprite Hardware</description>
+	</machine>
+	<machine name="kaneko_toybox" sourcefile="kaneko/kaneko_toybox.cpp" isdevice="yes" runnable="no">
+		<description>Kaneko Toybox MCU</description>
+	</machine>
+	<machine name="kaneko_view2" sourcefile="kaneko/kaneko_tmap.cpp" isdevice="yes" runnable="no">
+		<description>Kaneko VIEW2 Tilemaps</description>
 	</machine>
 	<machine name="keycus_c406" sourcefile="namco/ns11prot.cpp" isdevice="yes" runnable="no">
 		<description>Namco C406 KEYCUS</description>
