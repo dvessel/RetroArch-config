@@ -150,6 +150,14 @@
       "db_name": "Sega - Saturn.lpl"
     },
     {
+      "path": "/Volumes/980Pro/Emulation/Sega Saturn/Grandia (English Translated)/Grandia (English Translated).m3u",
+      "label": "Grandia (English Translated)",
+      "core_path": "/Users/joon/Games/Support/RetroArch/cores/mednafen_saturn_libretro.dylib",
+      "core_name": "Sega - Saturn (Beetle Saturn)",
+      "crc32": "T-4507G-0|serial",
+      "db_name": "Sega - Saturn.lpl"
+    },
+    {
       "path": "/Volumes/980Pro/Emulation/Sega Saturn/Guardian Heroes (USA).chd",
       "label": "Guardian Heroes (USA)",
       "core_path": "/Users/joon/Games/Support/RetroArch/cores/mednafen_saturn_libretro.dylib",
