@@ -66705,6 +66705,101 @@
 		<driver status="imperfect" emulation="good" savestate="unsupported"/>
 		<feature type="graphics" overall="imperfect"/>
 	</machine>
+	<machine name="radr" sourcefile="sega/segas32.cpp">
+		<description>Rad Rally (World)</description>
+		<year>1991</year>
+		<manufacturer>Sega</manufacturer>
+		<rom name="epr-14241.ic21" size="131072" crc="59a5f63d" sha1="325a26a09475ddc828de71e71a1d3043f3959cec" region="mainpcb:maincpu" offset="0"/>
+		<rom name="epr-14106.ic37" size="524288" crc="e73c63bf" sha1="30fb68eaa7d02a232c873bd7751cac7d0fa08e44" region="mainpcb:maincpu" offset="100000"/>
+		<rom name="epr-14107.ic38" size="524288" crc="832f797a" sha1="b0c16ef7bd8d37f592975052ba9da3da70a2fc79" region="mainpcb:maincpu" offset="100001"/>
+		<rom name="epr-14108.ic9" size="131072" crc="38a99b4d" sha1="b6455e6b29bfef41c5e0ebe3a8064889b7e5f5fd" region="mainpcb:soundcpu" offset="0"/>
+		<rom name="epr-14109.ic14" size="524288" crc="d5563697" sha1="eb3fd3dbfea383ac1bb5d2e1552723994cb4693d" region="mainpcb:soundcpu" offset="100000"/>
+		<rom name="epr-14110.ic20" size="524288" crc="33fd2913" sha1="60b664559b4989446b1c7d875432e53a36fe27df" region="mainpcb:soundcpu" offset="200000"/>
+		<rom name="epr-14237.ic22" size="524288" crc="0a4b4b29" sha1="98447a587f903ba03e17d6a145b7c8bfddf25c4d" region="mainpcb:soundcpu" offset="300000"/>
+		<rom name="epr-14102.ic3" size="262144" crc="5626e80f" sha1="9844817295a8cd8a9b09da6681b0c1fbfe82618e" region="mainpcb:tiles" offset="0"/>
+		<rom name="epr-14103.ic7" size="262144" crc="08c7e804" sha1="cf45b1934edc43cb3a0ed72159949cb0dd00d701" region="mainpcb:tiles" offset="2"/>
+		<rom name="epr-14104.ic12" size="262144" crc="b0173646" sha1="1ba4edc033e0e4f5a1e02987e9f6b8b1650b46d7" region="mainpcb:tiles" offset="1"/>
+		<rom name="epr-14105.ic18" size="262144" crc="614843b6" sha1="d4f2cd3b024f7152d6e89237f0da06adea2efe57" region="mainpcb:tiles" offset="3"/>
+		<rom name="mpr-13511.ic1" size="1048576" crc="f8f15b11" sha1="da6c2b8c3a94c4c263583f046823eaea818aff7c" region="mainpcb:sprites" offset="0"/>
+		<rom name="mpr-13512.ic5" size="1048576" crc="d0be34a6" sha1="b42a63e30f0f7a94de8a825ca93cf8efdb7a7648" region="mainpcb:sprites" offset="1"/>
+		<rom name="mpr-13513.ic10" size="1048576" crc="feef1982" sha1="bdf906317079a12c48ef4fca5bef0d437e9bf050" region="mainpcb:sprites" offset="2"/>
+		<rom name="mpr-13514.ic16" size="1048576" crc="d0f9ebd1" sha1="510ebd3d7a52bcab2debea61591770d1dff172a1" region="mainpcb:sprites" offset="3"/>
+		<rom name="mpr-13515.ic2" size="1048576" crc="77bf2387" sha1="7215dde5618e238edbe16b3007ede790785fe25f" region="mainpcb:sprites" offset="4"/>
+		<rom name="mpr-13516.ic6" size="1048576" crc="8c4bc62d" sha1="3206f623ec0b7558413d063404103b183f26b488" region="mainpcb:sprites" offset="5"/>
+		<rom name="mpr-13517.ic11" size="1048576" crc="1d7d84a7" sha1="954cfccfc7250a5bead2eeba42e655d5ac82955f" region="mainpcb:sprites" offset="6"/>
+		<rom name="mpr-13518.ic17" size="1048576" crc="9ea4b15d" sha1="7dcfd6d42bb945beca8344cf92e7bd53903a824b" region="mainpcb:sprites" offset="7"/>
+		<rom name="epr-14084.17" size="32768" crc="f14ed074" sha1="e1bb23eac85e3236046527c5c7688f6f23d43aef" region="user2" offset="0"/>
+		<rom name="eeprom-radr.ic76" size="128" crc="602032c6" sha1="fecf14017e537fe870457d2a8d4f86ec6d442b90" region="mainpcb:eeprom" offset="0"/>
+		<device_ref tag=":mainpcb" name="segas32_pcb_analog"/>
+		<device_ref tag=":mainpcb:maincpu" name="v60"/>
+		<device_ref tag=":mainpcb:soundcpu" name="z80"/>
+		<device_ref tag=":mainpcb:io_chip" name="315_5296"/>
+		<device_ref tag=":mainpcb:eeprom" name="93c46_16"/>
+		<device_ref tag=":mainpcb:v60_irq0" name="timer"/>
+		<device_ref tag=":mainpcb:v60_irq1" name="timer"/>
+		<device_ref tag=":mainpcb:gfxdecode" name="gfxdecode"/>
+		<device_ref tag=":mainpcb:palette" name="palette"/>
+		<device_ref tag=":mainpcb:screen" name="screen"/>
+		<device_ref tag=":mainpcb:speaker" name="speaker"/>
+		<device_ref tag=":mainpcb:ym1" name="ym3438"/>
+		<device_ref tag=":mainpcb:ym2" name="ym3438"/>
+		<device_ref tag=":mainpcb:rfsnd" name="rf5c68"/>
+		<device_ref tag=":mainpcb:s32comm" name="s32comm"/>
+		<device_ref tag=":mainpcb:adc" name="msm6253"/>
+		<chip type="cpu" tag="mainpcb:maincpu" name="NEC V60" clock="16107950"/>
+		<chip type="cpu" tag="mainpcb:soundcpu" name="Zilog Z80" clock="8053975"/>
+		<chip type="audio" tag="mainpcb:speaker" name="Speaker"/>
+		<chip type="audio" tag="mainpcb:ym1" name="YM3438 OPN2C" clock="8053975"/>
+		<chip type="audio" tag="mainpcb:ym2" name="YM3438 OPN2C" clock="8053975"/>
+		<chip type="audio" tag="mainpcb:rfsnd" name="Ricoh RF5C68" clock="12500000"/>
+		<display tag="mainpcb:screen" type="raster" rotate="0" width="416" height="224" refresh="60.000000" pixclock="6539520" htotal="416" hbend="0" hbstart="416" vtotal="262" vbend="0" vbstart="224" />
+		<sound channels="1"/>
+		<input players="1" coins="2" service="yes">
+			<control type="paddle" buttons="1" minimum="0" maximum="255" sensitivity="30" keydelta="10"/>
+			<control type="pedal" minimum="0" maximum="255" sensitivity="30" keydelta="10"/>
+		</input>
+		<dipswitch name="Unknown" tag="mainpcb:SERVICE34_A" mask="1">
+			<diplocation name="SW1" number="1"/>
+			<dipvalue name="Off" value="1" default="yes"/>
+			<dipvalue name="On" value="0"/>
+		</dipswitch>
+		<dipswitch name="Unknown" tag="mainpcb:SERVICE34_A" mask="2">
+			<diplocation name="SW1" number="2"/>
+			<dipvalue name="Off" value="2" default="yes"/>
+			<dipvalue name="On" value="0"/>
+		</dipswitch>
+		<dipswitch name="Unknown" tag="mainpcb:SERVICE34_A" mask="4">
+			<diplocation name="SW1" number="3"/>
+			<dipvalue name="Off" value="4" default="yes"/>
+			<dipvalue name="On" value="0"/>
+		</dipswitch>
+		<dipswitch name="Transmission" tag="mainpcb:SERVICE34_A" mask="8">
+			<diplocation name="SW1" number="4"/>
+			<dipvalue name="Manual" value="8" default="yes"/>
+			<dipvalue name="Automatic" value="0"/>
+		</dipswitch>
+		<port tag=":mainpcb:ANALOG1">
+			<analog mask="255"/>
+		</port>
+		<port tag=":mainpcb:ANALOG2">
+			<analog mask="255"/>
+		</port>
+		<port tag=":mainpcb:ANALOG3">
+			<analog mask="255"/>
+		</port>
+		<port tag=":mainpcb:P1_A">
+		</port>
+		<port tag=":mainpcb:P2_A">
+		</port>
+		<port tag=":mainpcb:PORTC_A">
+		</port>
+		<port tag=":mainpcb:SERVICE12_A">
+		</port>
+		<port tag=":mainpcb:SERVICE34_A">
+		</port>
+		<driver status="imperfect" emulation="good" savestate="unsupported"/>
+		<feature type="graphics" overall="imperfect"/>
+	</machine>
 	<machine name="raiden" sourcefile="seibu/raiden.cpp">
 		<description>Raiden (World set 1)</description>
 		<year>1990</year>
