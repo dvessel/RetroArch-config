@@ -76,12 +76,6 @@ then
   exit 0
 fi
 
-project=pkg/apple/RetroArch_Metal.xcodeproj
-if (( #zclean ))
-then
-  xcodebuild clean -project $project
-fi
-
 # Sharing Metal caches invalidates it when switching between arches. It
 # causes significant startup delays when launching LRPS2 under x86_64.
 # Then it happens again when launching Dolphin under arm64. Keep each
@@ -89,35 +83,51 @@ fi
 # caching under: /private/var/folders/yt/hjxkrfvs1mz2nsb2_dtfwftw0000gn/C
 for arch in $arches
 do
-  # - self-sign stash required for local build.
-  # - stach specific to arch. x86_64 uses bundle id of: com.libretro.dist.RetroArchX86
-  if ! git stash apply refs/$( git stash list | sed -nE "s/^(.+):.+: local build ${arch}$/\1/p" )
-  then
-    print "stash apply ::local build $arch:: failed" >&2
-    exit 1
+  project=pkg/apple/RetroArch_Metal.xcodeproj
+  if (( #zclean )) && ! xcodebuild clean -target RetroArch -project $project
+  then exit $?
   fi
+  build_link=pkg/apple/build
+  build_real=pkg/apple/build-$arch
 
-  xcodebuild -target RetroArch -configuration $build ARCHS=$arch -project $project
-  ret=$?
-  git restore $project/project.pbxproj
-  if (( ret ))
+  # Hold if link is real and restore it after the build.
+  [[ ! -L $build_link && -d $build_link ]] && mv $build_link $build_link.hold
+  # Initial build folder setup.
+  if [[ ! -d $build_real ]]
   then
+    mkdir -p $build_real
+    xattr -w com.apple.xcode.CreatedByBuildSystem true $build_real
+    tmutil addexclusion $build_real
+  fi
+  ln -snf ${build_real:t} $build_link
+
+  rname=RetroArch
+  [[ $arch == x86_64 ]] && rname+=X86
+  if xcodebuild -quiet -target RetroArch -configuration $build -project $project \
+      ARCHS=$arch \
+      PRODUCT_BUNDLE_IDENTIFIER=com.libretro.dist.$rname \
+      MACOSX_DEPLOYMENT_TARGET=$( sw_vers -productVersion | cut -d. -f1,2 ) \
+      CODE_SIGN_IDENTITY=local.dev \
+      CODE_SIGN_STYLE=Manual \
+      DEVELOPMENT_TEAM=
+  then
+    # It can get ambigous when building outside of this script, so delete it.
+    rm $build_link
+    # Restore if on hold.
+    [[ -d $build_link.hold ]] && mv $build_link.hold $build_link
+    # Symlink to the /Applications directory only for Release builds for each arch.
+    if [[ $build == Release ]]
+    then
+      if [[ ! -e /Applications/$rname.app ]]
+      then
+        ln -snf ${build_real:A}/$build/RetroArch.app /Applications/$rname.app
+      fi
+      print -P -- "\n%BUpdated $rname.app%b\n"
+    fi
+  else
     print "xcode build failed for '-configuration $build ARCHS=$arch'." >&2
     exit 1
   fi
-
-  # Copy to the /Application directory only for Release builds.
-  if [[ $build == Release ]]
-  then
-    mkdir -p /Applications/RetroArch
-    if [[ $arch == x86_64 ]]
-    then
-      rm -rf /Applications/RetroArch/RetroArchX86.app
-      mv pkg/apple/build/Release/RetroArch.app /Applications/RetroArch/RetroArchX86.app
-    else
-      rm -rf /Applications/RetroArch/RetroArch.app
-      mv pkg/apple/build/Release/RetroArch.app /Applications/RetroArch
-    fi
-  fi
 done
+
 print "Build completed for $build [${(j:,:)arches}]."
