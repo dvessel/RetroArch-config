@@ -7,24 +7,15 @@ zparseopts -D -F - \
   -update=zupdate || exit 1
 
 if (( #zdebug_arch ))
-then
-  arches=( ${zdebug_arch#--debug-} )
-  build=Debug
+then build=Debug    arches=( ${zdebug_arch#--debug-} )
 elif (( #zarch ))
-then
-  arches=( ${zarch#--} )
-  build=Release
-else
-  arches=( arm64 x86_64 )
-  build=Release
+then build=Release  arches=( ${zarch#--} )
+else build=Release  arches=( arm64 x86_64 )
 fi
 print "Building for $build [${(j:,:)arches}]."
 
 base_dir=~/Projects/emulation/libretro
-repos=(
-  retroarch-apple-deps
-  libretro-super/retroarch
-)
+repos=( retroarch-apple-deps libretro-super/retroarch )
 updates=0
 stashed=()
 
@@ -32,49 +23,37 @@ for repo in $repos
 do
   cd $base_dir/$repo || exit 1
   if (( #zupdate ))
-  then
-    print "Updating repo: $repo"
+  then print "Updating repo: $repo"
     if ! git fetch
-    then
-      print "fetch failed." >&2
-      exit 1
+    then print "fetch failed." >&2; exit 1
     elif (( $( git rev-list --count HEAD..@{u} ) > 0 ))
-    then
-      let updates++
+    then let updates++
       if git stash | grep -q '^Saved working directory'
-      then
-        stashed=1
-      else
-        stashed=0
+      then stashed=1
+      else stashed=0
       fi
       # A pull *merge commits* by default but there's no difference with
       # a rebase when there are no locally made commits. A rebase on the
       # other hand allows local commits by replaying them back on top of
       # the upstream commits. It is more flexible so use rebase.
       if ! git rebase
-      then
-        print "rebase failed." >&2
-        exit 1
+      then print "rebase failed." >&2; exit 1
       fi
-      if [[ -n $( git submodule status ) ]] &&
-        ! git submodule update --init --recursive
-      then
-        print "submodule update failed." >&2
-        exit 1
+      if [[ -n $( git submodule status ) ]] && ! git submodule update --init --recursive
+      then print "submodule update failed." >&2; exit 1
       fi
       if (( stashed ))
-      then
-        git stash pop || exit 1
+      then git stash pop || exit 1
       fi
     fi
   fi
 done
 
 if (( #zupdate && ! updates ))
-then
-  print "Nothing to update."
-  exit 0
+then print "Nothing to update."; exit 0
 fi
+
+print -P -- "\n%BInitiating build for $build%b [${(j:,:)arches}]."
 
 # Sharing Metal caches invalidates it when switching between arches. It
 # causes significant startup delays when launching LRPS2 under x86_64.
@@ -90,7 +69,7 @@ do
   build_link=pkg/apple/build
   build_real=pkg/apple/build-$arch
 
-  # Hold if link is real and restore it after the build.
+  # Hold if link is not a symlink and restore it after the build.
   [[ ! -L $build_link && -d $build_link ]] && mv $build_link $build_link.hold
   # Initial build folder setup.
   if [[ ! -d $build_real ]]
@@ -103,7 +82,9 @@ do
 
   rname=RetroArch
   [[ $arch == x86_64 ]] && rname+=X86
-  if xcodebuild -quiet -target RetroArch -configuration $build -project $project \
+  # local.dev is a self-signed identity created through Certificate Assistant.app.
+  # "-" also works but then RetroArch asks for read permissions after every build.
+  if xcodebuild -target RetroArch -configuration $build -project $project \
       ARCHS=$arch \
       PRODUCT_BUNDLE_IDENTIFIER=com.libretro.dist.$rname \
       MACOSX_DEPLOYMENT_TARGET=$( sw_vers -productVersion | cut -d. -f1,2 ) \
@@ -111,7 +92,7 @@ do
       CODE_SIGN_STYLE=Manual \
       DEVELOPMENT_TEAM=
   then
-    # It can get ambigous when building outside of this script, so delete it.
+    # Build complete. Link can get ambigous when building outside this script, so delete it.
     rm $build_link
     # Restore if on hold.
     [[ -d $build_link.hold ]] && mv $build_link.hold $build_link
@@ -119,8 +100,7 @@ do
     if [[ $build == Release ]]
     then
       if [[ ! -e /Applications/$rname.app ]]
-      then
-        ln -snf ${build_real:A}/$build/RetroArch.app /Applications/$rname.app
+      then ln -snf ${build_real:A}/$build/RetroArch.app /Applications/$rname.app
       fi
       print -P -- "\n%BUpdated $rname.app%b\n"
     fi
@@ -130,4 +110,4 @@ do
   fi
 done
 
-print "Build completed for $build [${(j:,:)arches}]."
+print -P -- "\n%BBuild completed for $build%b [${(j:,:)arches}]."
